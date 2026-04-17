@@ -9,6 +9,7 @@ import { App } from '../App';
 import { SignUpPage } from 'pages/SignUpPage';
 import { SignInPage } from 'pages/SignInPage';
 import { CartPage } from 'pages/CartPage';
+import { DemoPage } from 'pages/DemoPage';
 
 export enum AppRoutes {
 	HOME = 'home',
@@ -19,6 +20,7 @@ export enum AppRoutes {
 	SIGNUP = 'signup',
 	SIGNIN = 'signin',
 	NOT_FOUND = 'not_found',
+	DEMO = 'demo',
 }
 
 export const RoutePath: Record<AppRoutes, `/${string}` | '*'> = {
@@ -30,6 +32,7 @@ export const RoutePath: Record<AppRoutes, `/${string}` | '*'> = {
 	[AppRoutes.SIGNUP]: '/signup',
 	[AppRoutes.SIGNIN]: '/signin',
 	[AppRoutes.NOT_FOUND]: '*',
+	[AppRoutes.DEMO]: '/demo',
 };
 
 export const router = createBrowserRouter([
@@ -64,6 +67,10 @@ export const router = createBrowserRouter([
 			{
 				path: RoutePath.signin,
 				element: <SignInPage />,
+			},
+			{
+				path: RoutePath.demo,
+				element: <DemoPage />,
 			},
 
 			// last route
