@@ -84,3 +84,11 @@ src/
     * ReviewList теперь принимает productName и reviews, а не весь product.
     * в CartPage убрала проброс пропсов в CartList и CartAmount, теперь CartList и CartAmount сами достают products из селектора cartSelectors.
 7. Формы ProfileEditForm и  ProfilePasswordForm вынесены из ProfilePage в features.
+
+
+## 3. React.Portal для модалок
+### Что сделано
+1. На главную страницу добавлена кнопка открытия модального окна:
+    * Modal добавляется в #modal-root через createPortal,
+    * Модальное окно закрывается по клику на крестик и по клику на оверлей,
+		* При открытии фокус стоит на крестике, после закрытия фокус возвращается на триггер.
