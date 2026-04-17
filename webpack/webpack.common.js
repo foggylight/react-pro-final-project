@@ -84,7 +84,9 @@ module.exports = {
 		new HTMLWebpackPlugins({
 			template: path.resolve(__dirname, '..', './public/index.html'),
 		}),
-		new CleanWebpackPlugin(),
+		new CleanWebpackPlugin({
+			cleanOnceBeforeBuildPatterns: ['**/*', '!vite/**'],
+		}),
 		new MiniCssExtractPlugin({
 			filename: production
 				? 'static/styles/[name].[contenthash].css'

@@ -2,8 +2,8 @@ import s from './ProductPage.module.css';
 import { useLocation, useNavigate } from 'react-router-dom';
 import classNames from 'classnames';
 import { useState } from 'react';
-import truckSVG from 'shared/assets/icons/truck.svg';
-import qualitySVG from 'shared/assets/icons/quality.svg';
+import { ReactComponent as TruckSVG } from 'shared/assets/icons/truck.svg';
+import { ReactComponent as QualitySVG } from 'shared/assets/icons/quality.svg';
 import { Rating } from 'shared/ui/Rating';
 import { ButtonBack } from 'shared/ui/ButtonBack';
 import { ReviewList } from 'widgets/ReviewList';
@@ -91,7 +91,7 @@ export const ProductPage = WithProtection(() => {
 
 					<ProductLikeButton productId={product.id} likes={product.likes} />
 					<div className={classNames(s['product__delivery'])}>
-						<img src={truckSVG} alt='truck' />
+						<TruckSVG aria-label='truck' />
 						<div className={classNames(s['product__right'])}>
 							<h3 className={classNames(s['product__name'])}>
 								Доставка по всему Миру!
@@ -109,7 +109,7 @@ export const ProductPage = WithProtection(() => {
 						</div>
 					</div>
 					<div className={classNames(s['product__delivery'])}>
-						<img src={qualitySVG} alt='quality' />
+						<QualitySVG aria-label='quality' />
 						<div className={classNames(s['product__right'])}>
 							<h3 className={classNames(s['product__name'])}>
 								Гарантия качества

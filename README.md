@@ -110,6 +110,52 @@ Card, CardList, CartList, CartItem, CartCounter, CartAmount.
 1. Есть автофокус с useRef для кнопок открытия и закрытия модального окна.
 2. На страницу DemoPage добавлен счетчик кликов по кнопке открытия модалки.
 
+## 5. Собственные сборки
+### Что сделано
+1. Добавлена сборка с помощью vite и swc
+
+#### Сравнение скорости сборок:
+
+webpack - `11.115s`
+
+vite - `3.578s`
+
+Замеры проводились через команду `time npm run build` и `time npm run build:vite`
+
+#### Сравнение output-size:
+
+webpack
+```
+992K    dist/static
+```
+vite
+```
+dist/vite/index.html                   0.41 kB
+dist/vite/assets/index-DygCwFlb.css   40.23 kB
+dist/vite/assets/index-BL5-2op3.js   662.53 kB
+```
+Команды для сравнения
+`npx webpack --config webpack/webpack.config.js --env env=prod --mode production && du -sh dist/static`
+и
+`npx vite build --config vite.build.config.ts && du -sh dist/vite/assets`
+
+
 ## 6. Применение React 19 Hooks
 ### Что сделано
 1. Добавлена обработка сабмита формы добавления отзыва с применением useActionState.
+
+## Ключевые фичи
+### Модалка через Portal
+Фокус на кнопке закрытия модалки:
+
+![Modal Portal](./src/shared/assets/images/Modal.png "Modal")
+
+Счетчик кликов по триггеру модалки на useRef и фокус на кнопке открытия модалки:
+
+![Modal + useRef demo](./src/shared/assets/images/Modal+useRef.png "Modal + useRef")
+
+### Форма с useActionState
+
+![useActionState demo](./src/shared/assets/images/useActionState.gif "useActionState")
+
+Происходит имитация отправки на сервер, в это время по isPending меняется текст в кнопке.

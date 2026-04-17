@@ -1,9 +1,9 @@
 import classNames from 'classnames';
-import Instagram from 'shared/assets/images/instagram.svg';
-import Telegram from 'shared/assets/images/telegram.svg';
-import Viber from 'shared/assets/images/viber.svg';
-import Vk from 'shared/assets/images/vk.svg';
-import Whatsapp from 'shared/assets/images/whatsapp.svg';
+import { ReactComponent as Instagram } from 'shared/assets/images/instagram.svg';
+import { ReactComponent as Telegram } from 'shared/assets/images/telegram.svg';
+import { ReactComponent as Viber } from 'shared/assets/images/viber.svg';
+import { ReactComponent as Vk } from 'shared/assets/images/vk.svg';
+import { ReactComponent as Whatsapp } from 'shared/assets/images/whatsapp.svg';
 import s from './Footer.module.css';
 import { Logo } from 'shared/ui/Logo';
 
@@ -66,27 +66,27 @@ export const Footer = () => {
 							<ul className={classNames(s['socials'])}>
 								<li>
 									<a className={s['socials__link']} href='/#'>
-										<img src={Telegram} alt='telegram' />
+										<Telegram aria-label='telegram' />
 									</a>
 								</li>
 								<li>
 									<a className={s['socials__link']} href='/#'>
-										<img src={Whatsapp} alt='whatsapp' />
+										<Whatsapp aria-label='whatsapp' />
 									</a>
 								</li>
 								<li>
 									<a className={s['socials__link']} href='/#'>
-										<img src={Viber} alt='viber' />
+										<Viber aria-label='viber' />
 									</a>
 								</li>
 								<li>
 									<a className={s['socials__link']} href='/#'>
-										<img src={Instagram} alt='instagram' />
+										<Instagram aria-label='instagram' />
 									</a>
 								</li>
 								<li>
 									<a className={s['socials__link']} href='/#'>
-										<img src={Vk} alt='vk' />
+										<Vk aria-label='vk' />
 									</a>
 								</li>
 							</ul>
