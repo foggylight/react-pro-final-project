@@ -1,10 +1,8 @@
-import { useNavigate } from 'react-router-dom';
 import { ReactComponent as BackSvg } from './../../../assets/icons/back.svg';
 
-export const ButtonBack = () => {
-	const navigate = useNavigate();
+export const ButtonBack = ({ onClick }: { onClick: () => void }) => {
 	return (
-		<button onClick={() => navigate(-1)}>
+		<button onClick={onClick}>
 			<BackSvg />
 		</button>
 	);

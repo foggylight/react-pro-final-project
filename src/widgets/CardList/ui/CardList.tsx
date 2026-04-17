@@ -1,11 +1,18 @@
-import { Card } from '../../../shared/ui/Card';
+import { Card } from 'features/Card';
+import { LoadMore } from 'shared/ui/LoadMore';
+import { useCardListLoadMore } from '../hooks/useCardListLoadMore';
 import s from './CardList.module.css';
+import { useProducts } from 'shared/store/hooks/useProducts';
 
 type CardListProps = {
 	title: string;
-	products: Product[];
+	withLoadMore?: boolean;
 };
-export const CardList = ({ title, products }: CardListProps) => {
+export const CardList = ({ title, withLoadMore = false }: CardListProps) => {
+	const { products } = useProducts();
+
+	const { isEndOfList, isFetching, handleReachEnd } = useCardListLoadMore();
+
 	if (!products.length) {
 		return <h1 className='header-title'>Товар не найден</h1>;
 	}
@@ -20,6 +27,13 @@ export const CardList = ({ title, products }: CardListProps) => {
 					<Card key={product.id} product={product} />
 				))}
 			</div>
+			{withLoadMore && (
+				<LoadMore
+					isFetching={isFetching}
+					isEndOfList={isEndOfList}
+					onReachEnd={handleReachEnd}
+				/>
+			)}
 		</div>
 	);
 };

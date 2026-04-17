@@ -1,20 +1,24 @@
-import { ReactComponent as TrashIcon } from '../../../../../shared/assets/icons/trash.svg';
+import { ReactComponent as TrashIcon } from 'shared/assets/icons/trash.svg';
 import { Link } from 'react-router-dom';
 import s from '../../CartPage.module.css';
 import classNames from 'classnames';
 import { useDispatch } from 'react-redux';
-import { cartActions } from '../../../../../shared/store/slices/cart';
-import { CartCounter } from '../../../../../shared/ui/CartCounter';
+import { cartActions } from 'shared/store/slices/cart';
+import { CartCounter } from 'shared/ui/CartCounter';
 
 type CartItemProps = {
 	product: CartProduct;
 };
 export const CartItem = ({ product }: CartItemProps) => {
 	const dispatch = useDispatch();
-	const { id, name, images, price, discount } = product;
+	const { id, name, images, price, discount, count, stock } = product;
 
 	const handleDelete = () => {
 		dispatch(cartActions.deleteCartProduct(id));
+	};
+
+	const handleCountChange = (validCount: number) => {
+		dispatch(cartActions.setCartProductCount({ id, count: validCount }));
 	};
 	return (
 		<div className={classNames(s['cart-item'])}>
@@ -34,7 +38,11 @@ export const CartItem = ({ product }: CartItemProps) => {
 						</Link>
 
 						<div style={{ display: 'flex', flexDirection: 'column' }}>
-							<CartCounter productId={id} />
+							<CartCounter
+								count={count}
+								isAddingAvailable={count < stock}
+								onChange={handleCountChange}
+							/>
 
 							<div className={classNames(s['cart-item__price'])}>
 								<div className={classNames(s['price-big'], s['price-wrap'])}>

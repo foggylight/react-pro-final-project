@@ -1,25 +1,32 @@
 import s from './ProductPage.module.css';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import classNames from 'classnames';
-import truckSVG from '../../../shared/assets/icons/truck.svg';
-import qualitySVG from '../../../shared/assets/icons/quality.svg';
-import { Rating } from '../../../shared/ui/Rating';
-import { ButtonBack } from '../../../shared/ui/ButtonBack';
-import { LikeButton } from '../../../shared/ui/LikeButton';
-import { ReviewList } from '../../../widgets/ReviewList/ui/ReviewList';
-import { WithProtection } from '../../../shared/store/HOCs/WithProtection';
-import { useGetProductQuery } from '../../../shared/store/api/productsApi';
-import { ProductCartCounter } from '../../../shared/ui/ProductCartCounter/ui/ProductCartCounter';
-import { useAppSelector } from '../../../shared/store/utils';
-import { cartSelectors } from '../../../shared/store/slices/cart';
-import { CartCounter } from '../../../shared/ui/CartCounter';
+import { useState } from 'react';
+import truckSVG from 'shared/assets/icons/truck.svg';
+import qualitySVG from 'shared/assets/icons/quality.svg';
+import { Rating } from 'shared/ui/Rating';
+import { ButtonBack } from 'shared/ui/ButtonBack';
+import { ReviewList } from 'widgets/ReviewList';
+import { WithProtection } from 'shared/store/HOCs/WithProtection';
+import { useGetProductQuery } from 'shared/store/api/productsApi';
+import { useAppSelector } from 'shared/store/utils';
+import { cartActions, cartSelectors } from 'shared/store/slices/cart';
+import { CartCounter } from 'shared/ui/CartCounter';
+import { useAddToCart } from 'shared/hooks/useAddToCart';
+import { useDispatch } from 'react-redux';
+import { ProductLikeButton } from 'features/ProductLikeButton';
 
 export const ProductPage = WithProtection(() => {
 	const location = useLocation();
 	const { pathname } = location;
+	const navigate = useNavigate();
 	const productId = pathname.split('/').at(-1) || '';
+	const dispatch = useDispatch();
+	const [localCount, setLocalCount] = useState(1);
 
 	const cartProducts = useAppSelector(cartSelectors.getCartProducts);
+	const cartProduct = cartProducts.find((p) => p.id === productId);
+	const { addProductToCart } = useAddToCart();
 
 	const { data: product } = useGetProductQuery({ id: productId });
 
@@ -29,11 +36,18 @@ export const ProductPage = WithProtection(() => {
 
 	const { id, name, images, description, price, discount } = product;
 
-	const isProductInCart = !!cartProducts.find((p) => p.id === id);
+	const isProductInCart = !!cartProduct;
+	const handleCountInCartChange = (validCount: number) => {
+		dispatch(cartActions.setCartProductCount({ id, count: validCount }));
+	};
+
+	const handleLocalCountChange = (validCount: number) => {
+		setLocalCount(validCount);
+	};
 
 	return (
 		<>
-			<ButtonBack />
+			<ButtonBack onClick={() => navigate(-1)} />
 			<h1 className={classNames(s['header-title'])}>{name}</h1>
 			<p className='acticul'>
 				Артикул: <b>2388907</b>
@@ -54,12 +68,28 @@ export const ProductPage = WithProtection(() => {
 					</div>
 
 					{isProductInCart ? (
-						<CartCounter productId={id} />
+						<CartCounter
+							count={cartProduct.count}
+							isAddingAvailable={cartProduct.count < cartProduct.stock}
+							onChange={handleCountInCartChange}
+						/>
 					) : (
-						<ProductCartCounter product={product} />
+						<div className={classNames(s['product__btn-wrap'])}>
+							<CartCounter
+								count={localCount}
+								onChange={handleLocalCountChange}
+							/>
+							<button
+								onClick={() =>
+									addProductToCart({ ...product, count: localCount })
+								}
+								className={classNames(s['button'], s['button_type_primary'])}>
+								В корзину
+							</button>
+						</div>
 					)}
 
-					<LikeButton product={product} />
+					<ProductLikeButton productId={product.id} likes={product.likes} />
 					<div className={classNames(s['product__delivery'])}>
 						<img src={truckSVG} alt='truck' />
 						<div className={classNames(s['product__right'])}>
@@ -125,7 +155,7 @@ export const ProductPage = WithProtection(() => {
 					</div>
 				</div>
 			</div>
-			<ReviewList product={product} />
+			<ReviewList productName={product.name} reviews={product.reviews} />
 		</>
 	);
 });

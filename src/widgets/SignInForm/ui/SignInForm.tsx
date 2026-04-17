@@ -1,25 +1,19 @@
 import { FC } from 'react';
-import {
-	Avatar,
-	Box,
-	Container,
-	Link,
-	TextField,
-	Typography,
-} from '@mui/material';
+import { Avatar, Box, Container, Link, Typography } from '@mui/material';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import { Controller, SubmitHandler, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import LoadingButton from '@mui/lab/LoadingButton';
 import { toast } from 'react-toastify';
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
 
 import { useDispatch } from 'react-redux';
 import { SignInFormValues } from '../utils/types';
 import { signInFormSchema } from '../utils/validator';
-import { useSignInMutation } from '../../../shared/store/api/authApi';
-import { userActions } from '../../../shared/store/slices/user';
-import { getMessageFromError } from '../../../shared/utils';
+import { useSignInMutation } from 'shared/store/api/authApi';
+import { userActions } from 'shared/store/slices/user';
+import { getMessageFromError } from 'shared/utils';
+import { Input } from 'shared/ui/Input';
+import { SubmitButton } from 'shared/ui/SubmitButton';
 
 export const SignInForm: FC = () => {
 	const dispatch = useDispatch();
@@ -106,15 +100,11 @@ export const SignInForm: FC = () => {
 						name='email'
 						control={control}
 						render={({ field }) => (
-							<TextField
-								margin='normal'
+							<Input
 								label='Email Address'
 								type='email'
-								fullWidth
-								required
 								autoComplete='email'
-								error={!!errors.email?.message}
-								helperText={errors.email?.message}
+								errorText={errors.email?.message}
 								{...field}
 							/>
 						)}
@@ -123,30 +113,21 @@ export const SignInForm: FC = () => {
 						name='password'
 						control={control}
 						render={({ field }) => (
-							<TextField
+							<Input
 								label='Password'
 								type='password'
-								error={!!errors.password?.message}
-								helperText={errors.password?.message}
-								margin='normal'
-								fullWidth
-								required
+								errorText={errors.password?.message}
 								{...field}
 							/>
 						)}
 					/>
 
-					<LoadingButton
-						type='submit'
-						// кнопка становится недоступной после первой валидации (если есть ошибки)
-						// или когда выполняется отправка (чтобы не дать пользователю отправить форму несколько раз)
-						disabled={isSubmitted && (!isValid || isSubmitting)}
-						loading={isSubmitting}
-						fullWidth
-						variant='contained'
-						sx={{ mt: 3, mb: 2 }}>
+					<SubmitButton
+						isSubmitted={isSubmitted}
+						isValid={isValid}
+						isSubmitting={isSubmitting}>
 						Sign IN
-					</LoadingButton>
+					</SubmitButton>
 					<Box display='flex' justifyContent='center' flexGrow={1}>
 						<Link component={RouterLink} to='/signup'>
 							SIGN UP

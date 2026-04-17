@@ -1,15 +1,16 @@
 import classNames from 'classnames';
 import s from './ReviewList.module.css';
-import { Rating } from '../../../shared/ui/Rating';
+import { Rating } from 'shared/ui/Rating';
 import { ReviewForm } from './ReviewForm/ReviewForm';
 
 type ReviewListProps = {
-	product: Product;
+	productName: string;
+	reviews: Review[];
 };
-export const ReviewList = ({ product }: ReviewListProps) => {
+export const ReviewList = ({ productName, reviews }: ReviewListProps) => {
 	return (
 		<div className={classNames(s['product__reviews'])}>
-			{product.reviews.map((review) => (
+			{reviews.map((review) => (
 				<div className={s['review']} key={review.id}>
 					<div className={s['review__header']}>
 						<div className={s['review__name']}>{review.user.name}</div>
@@ -22,7 +23,7 @@ export const ReviewList = ({ product }: ReviewListProps) => {
 				</div>
 			))}
 
-			<h2>Отзыв о товаре {product.name}</h2>
+			<h2>Отзыв о товаре {productName}</h2>
 			<ReviewForm />
 		</div>
 	);
