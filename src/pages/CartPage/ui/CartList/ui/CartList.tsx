@@ -1,11 +1,13 @@
+import { memo } from 'react';
+import { useAppSelector } from 'shared/store/utils';
 import { CartItem } from '../../CartItem';
 import s from '../../CartPage.module.css';
 import classNames from 'classnames';
+import { cartSelectors } from 'shared/store/slices/cart';
 
-type CartListProps = {
-	products: CartProduct[];
-};
-export const CartList = ({ products }: CartListProps) => {
+const CartListComponent = () => {
+	const products = useAppSelector(cartSelectors.getCartProducts);
+
 	return (
 		<div className={classNames(s['cart-list'])}>
 			{products.map((p) => (
@@ -14,3 +16,5 @@ export const CartList = ({ products }: CartListProps) => {
 		</div>
 	);
 };
+
+export const CartList = memo(CartListComponent);
