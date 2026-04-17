@@ -85,6 +85,18 @@ src/
     * в CartPage убрала проброс пропсов в CartList и CartAmount, теперь CartList и CartAmount сами достают products из селектора cartSelectors.
 7. Формы ProfileEditForm и  ProfilePasswordForm вынесены из ProfilePage в features.
 
+## 2. Оптимизация рендеров
+### Что сделано
+1. Компоненты, которые используются в списках обернуты в React.memo:
+Card, CardList, CartList, CartItem, CartCounter, CartAmount.
+2. Добавлены useCallback для колбэков, передаваемых в дочерние компоненты:
+    * в Card: изменение количества и добавление в корзину,
+    * в CartItem: удаление и изменение количества,
+    * в Sort: обработчик изменения сортировки,
+    * в CartAmount: оформление заказа.
+3. Добавлены useMemo для вычислений:
+    * в CartAmount: цены (allPrice, allDiscount, totalPrice) и сборка заказа (order),
+    * в useProducts: мемоизация фильтра избранного на странице /favorites.
 
 ## 3. React.Portal для модалок
 ### Что сделано

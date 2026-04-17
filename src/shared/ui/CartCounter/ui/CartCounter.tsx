@@ -1,6 +1,6 @@
+import { memo, ChangeEvent } from 'react';
 import s from './CartCounter.module.css';
 import classNames from 'classnames';
-import { ChangeEvent } from 'react';
 
 const MIN_COUNT = 1;
 const MAX_COUNT = 99;
@@ -17,7 +17,7 @@ const getValidCount = (count: number) => {
 	return count;
 };
 
-export const CartCounter = ({
+const CartCounterComponent = ({
 	count,
 	isAddingAvailable = true,
 	onChange,
@@ -60,3 +60,5 @@ export const CartCounter = ({
 		</div>
 	);
 };
+
+export const CartCounter = memo(CartCounterComponent);

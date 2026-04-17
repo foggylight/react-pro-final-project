@@ -1,3 +1,4 @@
+import { memo, useCallback } from 'react';
 import classNames from 'classnames';
 import { Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
@@ -13,7 +14,7 @@ type CardProps = {
 	product: Product;
 };
 
-export const Card = ({ product }: CardProps) => {
+const CardComponent = ({ product }: CardProps) => {
 	const { discount, price, name, tags, id, images } = product;
 	const dispatch = useDispatch();
 	const cartProducts = useAppSelector(cartSelectors.getCartProducts);
@@ -21,9 +22,16 @@ export const Card = ({ product }: CardProps) => {
 	const isProductInCart = !!cartProduct;
 	const { addProductToCart } = useAddToCart();
 
-	const handleCountChange = (validCount: number) => {
-		dispatch(cartActions.setCartProductCount({ id, count: validCount }));
-	};
+	const handleCountChange = useCallback(
+		(validCount: number) => {
+			dispatch(cartActions.setCartProductCount({ id, count: validCount }));
+		},
+		[dispatch, id]
+	);
+
+	const handleAddToCart = useCallback(() => {
+		addProductToCart({ ...product, count: 1 });
+	}, [addProductToCart, product]);
 
 	return (
 		<article className={s['card']}>
@@ -67,7 +75,7 @@ export const Card = ({ product }: CardProps) => {
 				/>
 			) : (
 				<button
-					onClick={() => addProductToCart({ ...product, count: 1 })}
+					onClick={handleAddToCart}
 					disabled={isProductInCart}
 					className={classNames(
 						s['card__cart'],
@@ -80,3 +88,5 @@ export const Card = ({ product }: CardProps) => {
 		</article>
 	);
 };
+
+export const Card = memo(CardComponent);

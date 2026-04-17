@@ -1,4 +1,4 @@
-import { ChangeEvent } from 'react';
+import { ChangeEvent, useCallback } from 'react';
 import {
 	productsActions,
 	productsSelectors,
@@ -38,10 +38,13 @@ export const Sort = () => {
 	const dispatch = useAppDispatch();
 	const sort = useAppSelector(productsSelectors.getSort);
 
-	const handleSortSelect = (e: ChangeEvent<HTMLSelectElement>) => {
-		const newSort = e.target.value as Sort;
-		dispatch(productsActions.setSort(newSort));
-	};
+	const handleSortSelect = useCallback(
+		(e: ChangeEvent<HTMLSelectElement>) => {
+			const newSort = e.target.value as Sort;
+			dispatch(productsActions.setSort(newSort));
+		},
+		[dispatch]
+	);
 
 	return (
 		<select value={sort} onChange={handleSortSelect}>

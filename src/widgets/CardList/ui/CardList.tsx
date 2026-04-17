@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Card } from 'features/Card';
 import { LoadMore } from 'shared/ui/LoadMore';
 import { useCardListLoadMore } from '../hooks/useCardListLoadMore';
@@ -8,7 +9,7 @@ type CardListProps = {
 	title: string;
 	withLoadMore?: boolean;
 };
-export const CardList = ({ title, withLoadMore = false }: CardListProps) => {
+const CardListComponent = ({ title, withLoadMore = false }: CardListProps) => {
 	const { products } = useProducts();
 
 	const { isEndOfList, isFetching, handleReachEnd } = useCardListLoadMore();
@@ -37,3 +38,5 @@ export const CardList = ({ title, withLoadMore = false }: CardListProps) => {
 		</div>
 	);
 };
+
+export const CardList = memo(CardListComponent);
